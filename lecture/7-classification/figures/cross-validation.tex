@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=1cm, y=0.56cm, font=\small, line width=0.4pt]
+	\node at (2.5, 0.9) {$\leftarrow$ Total Number of Tuples $\rightarrow$};
+	\foreach \fold in {1,...,5} {
+			\begin{scope}[shift={(0,1-\fold)}]
+				\node[anchor=east] at (-0.08,0) {Iteration \fold};
+				\fill[faugray!50] (\fold-1,-0.34) rectangle (\fold,0.34);
+				\draw (0,-0.34) rectangle (5,0.34);
+				\foreach \boundary in {1,...,4}
+				\draw (\boundary,-0.34) -- (\boundary,0.34);
+			\end{scope}
+		}
+	\draw (0,-5.32) rectangle (0.75,-4.68);
+	\node[anchor=west] at (0.84,-5) {Training};
+	\draw[fill=faugray!50] (2.30,-5.32) rectangle (3.05,-4.68);
+	\node[anchor=west] at (3.14,-5) {Validation};
+\end{tikzpicture}

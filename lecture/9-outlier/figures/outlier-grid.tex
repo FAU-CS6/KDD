@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=0.55cm, y=0.55cm, font=\small, line width=0.45pt]
+	\foreach \boundary in {-3.5,-2.5,...,3.5} {
+			\draw (-3.95,\boundary) -- (3.95,\boundary);
+			\draw (\boundary,-3.95) -- (\boundary,3.95);
+		}
+	% The eight immediate neighbours are level 1; the outer cells are level 2.
+	\foreach \column in {-3,...,3} {
+			\foreach \row in {-3,...,3} {
+					\pgfmathtruncatemacro{\level}{min(2,max(abs(\column),abs(\row)))}
+					\node at (\column,\row) {\ifnum\level=0 $\mathbf{C}$\else\level\fi};
+				}
+		}
+	% The diameter joins opposite corners across two diagonally adjacent cells.
+	\draw[gray, densely dashed] (-1.5,1.5) circle[radius={sqrt(2)*0.55cm}];
+	\draw[gray, thin] (-2.5,2.5) -- (-0.5,0.5);
+\end{tikzpicture}

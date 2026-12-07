@@ -1,0 +1,49 @@
+\begin{tikzpicture}
+	% Illustrative ROC curves sampled from the original figure at common FPRs.
+	\pgfplotstableread{
+		fpr    upper  middle lower
+		0      0      0      0
+		0.010  0.251  0.057  0.023
+		0.015  0.359  0.085  0.030
+		0.025  0.459  0.151  0.048
+		0.040  0.513  0.202  0.069
+		0.057  0.559  0.244  0.095
+		0.094  0.623  0.308  0.151
+		0.131  0.666  0.357  0.200
+		0.180  0.703  0.416  0.256
+		0.230  0.736  0.474  0.303
+		0.291  0.774  0.539  0.366
+		0.365  0.815  0.602  0.448
+		0.427  0.838  0.644  0.507
+		0.514  0.864  0.713  0.577
+		0.612  0.902  0.775  0.674
+		0.711  0.930  0.834  0.752
+		0.810  0.946  0.888  0.836
+		0.909  0.973  0.943  0.920
+		0.963  0.989  0.970  0.959
+		1      1      1      1
+	}\rocpoints
+	\definecolor{rocblue}{RGB}{31,119,180}
+	\definecolor{rocorange}{RGB}{255,127,14}
+	\definecolor{rocgreen}{RGB}{44,160,44}
+	\definecolor{rocpurple}{RGB}{163,73,164}
+	\begin{axis}[
+			scale only axis, width=6.4cm, height=4.6cm,
+			title={ROC curve}, xlabel={False positive rate}, ylabel={True positive rate},
+			xmin=-0.04, xmax=1.04, ymin=-0.04, ymax=1.04,
+			xtick={0,0.2,...,1}, ytick={0,0.2,...,1}, tick pos=left,
+			tick label style={font=\scriptsize}, label style={font=\small},
+			title style={font=\small}, every axis plot/.append style={no marks, line width=0.8pt}
+		]
+		\addplot[rocpurple, line width=1.25pt] coordinates {(0,0) (0,1) (1,1)};
+		\addplot[red, dashed] coordinates {(0,0) (1,1)};
+		\addplot[rocblue] table[x=fpr,y=upper] {\rocpoints};
+		\addplot[rocorange] table[x=fpr,y=middle] {\rocpoints};
+		\addplot[rocgreen] table[x=fpr,y=lower] {\rocpoints};
+		\node[anchor=north west, inner sep=2pt, font=\scriptsize, text=rocpurple]
+		at (axis cs:0.01,0.998) {Perfect classifier};
+		\node[rotate=35, font=\scriptsize, text=red] at (axis cs:0.48,0.39) {Random classifier};
+		\draw[-{Stealth}, line width=0.9pt] (axis cs:0.80,0.82) -- (axis cs:0.66,0.985)
+		node[pos=0.52, right, inner sep=1pt, fill=white, font=\scriptsize] {Better};
+	\end{axis}
+\end{tikzpicture}

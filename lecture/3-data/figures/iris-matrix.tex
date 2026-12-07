@@ -1,0 +1,56 @@
+% Each off-diagonal panel plots all 150 Iris observations, using column x and row y.
+\begingroup
+\input{3-data/figures/iris-data}
+\begin{tikzpicture}[font=\tiny]
+	\def\irisnames{{"Sepal length","Sepal width","Petal length","Petal width"}}
+	\def\irismin{{4.1,1.9,0.75,-0.05}}
+	\def\irismax{{8.1,4.5,7.15,2.65}}
+	\foreach \yfield [count=\row from 0] in {sl,sw,pl,pw} {
+			\foreach \xfield [count=\col from 0] in {sl,sw,pl,pw} {
+					\pgfmathsetmacro{\xmin}{\irismin[\col]}
+					\pgfmathsetmacro{\xmax}{\irismax[\col]}
+					\pgfmathsetmacro{\ymin}{\irismin[\row]}
+					\pgfmathsetmacro{\ymax}{\irismax[\row]}
+					\pgfmathsetmacro{\xoffset}{1.35*\col}
+					\pgfmathsetmacro{\yoffset}{-1.35*\row}
+					\begin{axis}[
+							at={(\xoffset cm,\yoffset cm)}, anchor=south west,
+							scale only axis, width=1.28cm, height=1.28cm,
+							xmin=\xmin, xmax=\xmax, ymin=\ymin, ymax=\ymax,
+							ticks=none, axis line style={thin,black!75},
+							scatter/classes={setosa={mark=*,fill=red,draw=none},
+									versicolor={mark=*,fill=green!70!black,draw=none},
+									virginica={mark=*,fill=blue,draw=none}},
+						]
+						\ifnum\row=\col
+							\pgfmathparse{\irisnames[\row]}\edef\irislabel{\pgfmathresult}%
+							\node[font=\fontsize{4}{5}\selectfont] at (rel axis cs:0.5,0.5) {\irislabel};
+						\else
+							\addplot[only marks,scatter,scatter src=explicit symbolic,mark size=0.46pt,mark options={line width=.13pt}]
+							table[x=\xfield,y=\yfield,meta=s] {\irisdata};
+						\fi
+					\end{axis}
+				}
+		}
+	% Alternate outer scales so that each variable can be read on both axes.
+	\newcommand{\xticks}[5]{%
+		\foreach \v in {#5} {
+				\pgfmathsetmacro{\x}{1.35*#1+1.28*(\v-\irismin[#1])/(\irismax[#1]-\irismin[#1])}
+				\draw[thin] (\x,#2) -- ++(0,#3) node[#4,inner sep=.3pt,font=\fontsize{3.5}{4}\selectfont] {\v};}}
+	\newcommand{\yticks}[5]{%
+		\foreach \v in {#5} {
+				\pgfmathsetmacro{\y}{-1.35*#1+1.28*(\v-\irismin[#1])/(\irismax[#1]-\irismin[#1])}
+				\draw[thin] (#2,\y) -- ++(#3,0) node[#4,inner sep=.3pt,font=\fontsize{3.5}{4}\selectfont] {\v};}}
+	\xticks{0}{-4.05}{-.05}{below}{4.5,5.5,6.5,7.5}
+	\xticks{2}{-4.05}{-.05}{below}{1,2,3,4,5,6,7}
+	\xticks{1}{1.28}{.05}{above}{2,3,4}
+	\xticks{3}{1.28}{.05}{above}{0.5,1.5,2.5}
+	\yticks{1}{0}{-.05}{left}{2,3,4}
+	\yticks{3}{0}{-.05}{left}{0.5,1.5,2.5}
+	\yticks{0}{5.33}{.05}{right}{4.5,5.5,6.5,7.5}
+	\yticks{2}{5.33}{.05}{right}{1,2,3,4,5,6,7}
+	\node[font=\scriptsize\bfseries] at (2.66,2.0) {Iris data};
+	\node[font=\fontsize{4.6}{5.5}\selectfont] at (2.66,1.73)
+	{{\color{red}Setosa}\quad{\color{green!65!black}Versicolor}\quad{\color{blue}Virginica}};
+\end{tikzpicture}
+\endgroup

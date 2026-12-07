@@ -1,0 +1,39 @@
+% Enrollment counts and faculty colors from src/fau-enrolled-students.py.
+% As in the original waffle plot, one whole person represents 500 students.
+\begingroup
+\definecolor{humanities}{HTML}{FFB81C}
+\definecolor{business}{HTML}{C8102E}
+\definecolor{medicine}{HTML}{00A3E0}
+\definecolor{sciences}{HTML}{43B02A}
+\definecolor{engineering}{HTML}{779FB5}
+\begin{tikzpicture}[
+		person/.pic={
+				\fill (0,.29) circle[radius=.062];
+				\draw[line width=2.4pt, line cap=round, line join=round]
+				(-.182,.02) -- (-.101,.145) -- (.101,.145) -- (.182,.02)
+				(0,.13) -- (0,-.045) (-.038,-.045) -- (-.052,-.20)
+				(.038,-.045) -- (.052,-.20);
+				\fill[rounded corners=.5pt] (-.078,.17) rectangle (.078,-.08);
+			},
+		font=\scriptsize]
+	\node[font=\small] at (4.9,4.12) {Number of students in winter semester 2020/21};
+	\foreach \lo/\hi/\hue in {0/17/humanities,18/36/business,37/44/medicine,
+			45/54/sciences,55/74/engineering} {
+			\foreach \index in {\lo,...,\hi} {
+					\pgfmathtruncatemacro{\row}{int(\index/15)}
+					\pgfmathtruncatemacro{\col}{mod(\index,15)}
+					\pgfmathsetmacro{\x}{.70*(mod(\row,2) == 0 ? \col : 14-\col)}
+					\pic[\hue] at (\x,{0.77*\row+0.38}) {person};
+				}
+		}
+	\foreach \hue/\faculty/\number/\x/\y in {
+	humanities/{Faculty of Humanities, Social Sciences, and Theology}/{9,476}/-.65/-.24,
+	business/{Faculty of Business, Economics, and Law}/{9,962}/-.65/-.66,
+	medicine/{Faculty of Medicine}/{4,106}/-.65/-1.08,
+	sciences/{Faculty of Sciences}/{5,326}/7.65/-.24,
+	engineering/{Faculty of Engineering}/{10,008}/7.65/-.66} {
+	\fill[\hue] (\x,\y) rectangle ++(.36,.20);
+	\node[anchor=west,inner sep=0pt,font=\fontsize{9}{10}\selectfont] at ({\x+.46},{\y+.10}) {\faculty~(\number)};
+	}
+\end{tikzpicture}
+\endgroup

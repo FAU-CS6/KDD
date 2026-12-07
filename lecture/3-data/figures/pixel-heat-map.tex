@@ -1,0 +1,25 @@
+% The four 10 x 20 arrays are grayscale intensities sampled at the centers of
+% the cells in img/pixel.jpg. Each row in the table represents the same record
+% in all four panels; 0 is black and 100 is white.
+\begingroup
+\pgfplotstableread{3-data/figures/heat-map-values.dat}\pixeldata
+\begin{tikzpicture}[x=1.5mm,y=-1.5mm]
+	\foreach \field/\captiontext [count=\panel from 0] in {
+	income/{a) Income}, credit/{b) Credit limit},
+	volume/{c) Transaction volume}, age/{d) Age}} {
+	\begin{scope}[xshift=\dimexpr 29mm*\panel\relax]
+		\begin{scope}
+			\clip (0,0) rectangle (10,20);
+			% Overlapping fills prevent hairline seams between vector cells.
+			\pgfplotstableforeachcolumnelement{\field}\of\pixeldata\as\intensity{%
+				\pgfmathtruncatemacro{\x}{mod(\pgfplotstablerow,10)}%
+				\pgfmathtruncatemacro{\y}{int(\pgfplotstablerow/10)}%
+				\fill[white!\intensity!black] (\x,\y) rectangle ++(1.16,1.16);
+			}
+		\end{scope}
+		\draw[black!65,thin] (0,0) rectangle (10,20);
+		\node[below=1.3mm,font=\small,inner sep=0pt] at (5,20) {\captiontext};
+	\end{scope}
+	}
+\end{tikzpicture}
+\endgroup

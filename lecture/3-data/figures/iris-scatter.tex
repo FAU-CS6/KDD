@@ -1,0 +1,22 @@
+% Three projections of the same Iris observations, in the order of the original panels.
+\begingroup
+\input{3-data/figures/iris-data}
+\begin{tikzpicture}
+	\begin{groupplot}[
+			group style={group size=3 by 1, horizontal sep=1.8mm},
+			width=2.92cm, height=2.82cm, scale only axis,
+			axis lines=box, axis line style={thin}, ticks=none,
+			enlarge x limits=0.04, enlarge y limits=0.04,
+			scatter/classes={setosa={mark=*,fill=red,draw=black,thin},
+					versicolor={mark=*,fill=green!80!black,draw=black,thin},
+					virginica={mark=*,fill=blue,draw=black,thin}},
+		]
+		\nextgroupplot
+		\addplot[only marks,scatter,scatter src=explicit symbolic,mark size=1.2pt] table[x=sw,y=pw,meta=s] {\irisdata};
+		\nextgroupplot
+		\addplot[only marks,scatter,scatter src=explicit symbolic,mark size=1.2pt] table[x=pl,y=sw,meta=s] {\irisdata};
+		\nextgroupplot
+		\addplot[only marks,scatter,scatter src=explicit symbolic,mark size=1.2pt] table[x=pw,y=sw,meta=s] {\irisdata};
+	\end{groupplot}
+\end{tikzpicture}
+\endgroup

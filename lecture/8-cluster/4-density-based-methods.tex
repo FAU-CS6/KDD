@@ -264,12 +264,13 @@
 \end{frame}
 
 \begin{frame}{DBSCAN: Sensitive to Parameters}
+	\input{8-cluster/figures/dbscan-parameters}
 	\centering
 	\begin{columns}[c]
 		\begin{column}{0.5\textwidth}
 			\begin{figure}
 				\centering
-				\includegraphics[width=0.75\textheight, trim={1mm 1mm 1mm 1mm}, clip]{img/dbscan-eps-1-minpts-5.png}
+				\dbscanParameterPlot{eps1Min5}
 
 				\textbf{\small $\epsilon = 1 \text{ and } MinPts=5$}
 			\end{figure}
@@ -277,7 +278,7 @@
 		\begin{column}{0.5\textwidth}
 			\begin{figure}
 				\centering
-				\includegraphics[width=0.75\textheight, trim={1mm 1mm 1mm 1mm}, clip]{img/dbscan-eps-0.7-minpts-10.png}
+				\dbscanParameterPlot{eps07Min10}
 
 				\textbf{\small $\epsilon = 0.7 \text{ and } MinPts=10$}
 			\end{figure}
@@ -389,7 +390,7 @@
 
 \begin{frame}{OPTICS: Visualization}
 	\centering
-	\includegraphics[width=10.5cm]{img/clusterdensity.pdf}
+	\resizebox{10.5cm}{!}{\input{8-cluster/figures/optics-reachability}}
 \end{frame}
 
 \begin{frame}{DENCLUE: Using Statistical Density Functions}

@@ -488,21 +488,7 @@
 			\vspace{.3em}
 			\textbf{Example:} $k$-fold cross validation with $k=5$\\\medskip
 
-			\small
-			\begin{tabular}[c]{l *5{|p{2em}}|}
-				            & \multicolumn{5}{c|}{$\leftarrow$ Total Number of Tuples $\longrightarrow$}                                                                                                     \\\cline{2-6}\revealcline
-				Iteration 1 & \cellcolor{faugray!50}                                                     &                        &                        &                        &                        \\\cline{2-6}\noalign{\vskip1ex}\cline{2-6}\revealcline
-				Iteration 2 &                                                                            & \cellcolor{faugray!50} &                        &                        &                        \\\cline{2-6}\noalign{\vskip1ex}\cline{2-6}\revealcline
-				Iteration 3 &                                                                            &                        & \cellcolor{faugray!50} &                        &                        \\\cline{2-6}\noalign{\vskip1ex}\cline{2-6}\revealcline
-				Iteration 4 &                                                                            &                        &                        & \cellcolor{faugray!50} &                        \\\cline{2-6}\noalign{\vskip1ex}\cline{2-6}\revealcline
-				Iteration 5 &                                                                            &                        &                        &                        & \cellcolor{faugray!50} \\\cline{2-6}\noalign{\vskip1ex}
-			\end{tabular}
-
-			\begin{tabular}[c]{|p{2em}|l|p{2em}|l}
-				\cline{1-1}\cline{3-3}
-				 & Training & \cellcolor{faugray!50} & Validation \\
-				\cline{1-1}\cline{3-3}
-			\end{tabular}
+			\resizebox{\linewidth}{!}{\input{7-classification/figures/cross-validation}}
 		\end{column}
 	\end{columns}
 
@@ -529,7 +515,7 @@
 			\vspace*{-1.5em}
 			\begin{figure}
 				\centering
-				\includegraphics[width=\textwidth]{img/roc-curve.png}
+				\resizebox{\linewidth}{!}{\input{7-classification/figures/roc-curve}}
 			\end{figure}
 			\vspace*{-0.5em}
 		\end{column}

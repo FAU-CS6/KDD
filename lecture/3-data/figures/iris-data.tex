@@ -1,0 +1,10 @@
+% Use the Iris measurements depicted in both original scatterplot PDFs.
+% The archived data table differs in three cells of two Setosa observations.
+% Row indices in pgfplotstable start at zero.
+\pgfplotstableread{data/iris.dat}\irisdata
+\pgfplotstablemodifyeachcolumnelement{pw}\of\irisdata\as\value{%
+    \ifnum\pgfplotstablerow=34\relax\def\value{0.2}\fi}
+\pgfplotstablemodifyeachcolumnelement{sw}\of\irisdata\as\value{%
+    \ifnum\pgfplotstablerow=37\relax\def\value{3.6}\fi}
+\pgfplotstablemodifyeachcolumnelement{pl}\of\irisdata\as\value{%
+    \ifnum\pgfplotstablerow=37\relax\def\value{1.4}\fi}

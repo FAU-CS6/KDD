@@ -1,0 +1,35 @@
+% Both panels use the same positions. The argument selects the cluster assignment.
+\pgfdeclareplotmark{dbscan point}{%
+	\pgfscope
+	\pgfsetfillcolor{white}
+	\pgfpathcircle{\pgfpointorigin}{1.22\pgfplotmarksize}
+	\pgfusepath{fill}
+	\endpgfscope
+	\pgfpathcircle{\pgfpointorigin}{\pgfplotmarksize}
+	\pgfusepath{fill}%
+}
+\newcommand{\dbscanParameterPlot}[1]{%
+	\begin{tikzpicture}
+		\begin{axis}[
+				hide axis, scale only axis,
+				width=.75\textheight, height=.747\textheight,
+				xmin=5.2, xmax=1011.8, ymin=5.2, ymax=1007.8,
+				scatter/classes={
+						noise={fill={rgb,255:red,76;green,114;blue,176}},
+						orange={fill={rgb,255:red,221;green,132;blue,82}},
+						green={fill={rgb,255:red,85;green,168;blue,104}},
+						red={fill={rgb,255:red,196;green,78;blue,82}},
+						purple={fill={rgb,255:red,129;green,114;blue,179}},
+						brown={fill={rgb,255:red,147;green,120;blue,96}},
+						pink={fill={rgb,255:red,218;green,139;blue,195}},
+						gray={fill={rgb,255:red,140;green,140;blue,140}}
+					}
+			]
+			\addplot[
+				only marks, mark=dbscan point, scatter, scatter src=explicit symbolic,
+				mark size=.00484\textheight
+			] table[x=x, y=y, meta=#1] {8-cluster/figures/dbscan-points.dat};
+			\path (rel axis cs:0,0) rectangle (rel axis cs:1,1);
+		\end{axis}
+	\end{tikzpicture}%
+}
