@@ -26,14 +26,14 @@
 					\pic[\hue] at (\x,{0.77*\row+0.38}) {person};
 				}
 		}
-	\foreach \hue/\faculty/\number/\x/\y in {
+	\foreach \hue/\faculty/\studentcount/\x/\y in {
 	humanities/{Faculty of Humanities, Social Sciences, and Theology}/{9,476}/-.65/-.24,
 	business/{Faculty of Business, Economics, and Law}/{9,962}/-.65/-.66,
 	medicine/{Faculty of Medicine}/{4,106}/-.65/-1.08,
 	sciences/{Faculty of Sciences}/{5,326}/7.65/-.24,
 	engineering/{Faculty of Engineering}/{10,008}/7.65/-.66} {
 	\fill[\hue] (\x,\y) rectangle ++(.36,.20);
-	\node[anchor=west,inner sep=0pt,font=\fontsize{9}{10}\selectfont] at ({\x+.46},{\y+.10}) {\faculty~(\number)};
+	\node[anchor=west,inner sep=0pt,font=\fontsize{9}{10}\selectfont] at ({\x+.46},{\y+.10}) {\faculty~(\studentcount)};
 	}
 \end{tikzpicture}
 \endgroup
