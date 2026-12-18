@@ -386,25 +386,34 @@
 	% Schedule
 	\footnotesize
 	\centering
-	\begin{tabular}{|p{4em}|p{15em}|p{9.5em}|p{9.5em}|p{10em}|}
+	\setlength{\tabcolsep}{3pt}
+	\begin{adjustbox}{max width=\linewidth}
+	\begin{tabular}{|p{5em}|p{5.5em}|p{19.5em}|p{19em}|p{8em}|}
 		\hline
-		\rowcolor{faugray!62}\textbf{Calendar Week} & \textbf{Lecture}                                                                                                                 & \multicolumn{2}{|l|}{\textbf{Exercise}}                                         & \textbf{Submission}                                \\ \hhline{*{5}{:=}:}
-		\cellcolor{faugray!25}16                    & Prologue + Introduction                                                                                                          & \multicolumn{2}{|l|}{\cellcolor{gray!50}}                                       & \cellcolor{gray!50}                                \\ \hhline{|-|-|--|-|}
-		\cellcolor{faugray!25}17                    & Data                                                                                                                             & \multicolumn{2}{|c|}{Introduction to Python \& pandas {\color{gray}(optional)}} & \cellcolor{gray!50}                                \\ \hhline{|-|-|--|-|}
-		\cellcolor{faugray!25}18                    & \multirow{2}{*}{Preprocessing}                                                                                                   & \multicolumn{2}{|c|}{\multirow{3}{*}{Data Analysis \& Data Preprocessing}}      & \cellcolor{gray!50}                                \\ \hhline{|-|~|~~|-|}
-		\cellcolor{faugray!25}19                    &                                                                                                                                  & \multicolumn{2}{|l|}{}                                                          & \cellcolor{gray!50}                                \\ \hhline{|-|-|~~|-|}
-		\cellcolor{faugray!25}20                    & Data Warehousing                                                                                                                 & \multicolumn{2}{|l|}{}                                                          & \cellcolor{gray!50}                                \\ \hhline{|-|-|--|-|}
-		\cellcolor{faugray!25}21                    & \multirow{2}{*}{Frequent Pattern}                                                                                                & \multicolumn{2}{|c|}{\cellcolor{gray!50}}                                       & \cellcolor{gray!50}                                \\ \hhline{|-|~|--|-|}
-		\cellcolor{faugray!25}22                    &                                                                                                                                  & \multicolumn{2}{|c|}{\multirow{2}{*}{Frequent Pattern}}                         & \cellcolor{gray!50}                                \\ \hhline{|-|-|~~|-|}
-		\cellcolor{faugray!25}23                    & \multirow{2}{*}{Classification}                                                                                                  & \multicolumn{2}{|l|}{}                                                          & \multirow{2}{*}{\cellcolor{white}Frequent Pattern} \\ \hhline{|-|~|--|~|}
-		\cellcolor{faugray!25}24                    &                                                                                                                                  & \multicolumn{2}{|c|}{\multirow{3}{*}{Classification}}                           &                                                    \\ \hhline{|-|-|~~|-|}
-		\cellcolor{faugray!25}25                    & \multirow{2}{*}{Cluster Analysis}                                                                                                & \multicolumn{2}{|c|}{}                                                          & \multirow{2}{*}{\cellcolor{white}Classification}   \\ \hhline{|-|~|~~|~|}
-		\cellcolor{faugray!25}26                    &                                                                                                                                  & \multicolumn{2}{|l|}{}                                                          &                                                    \\ \hhline{|-|-|--|-|}
-		\cellcolor{faugray!25}27                    & \multirow{2}{*}{\adjustbox{valign=m}{Outlier Analysis +}\adjustbox{valign=m}{\includegraphics[height=0.4cm]{img/flix/flix.png}}} & \multicolumn{2}{|c|}{\multirow{2}{*}{Clustering}}                               & \multirow{2}{*}{\cellcolor{white}Clustering}       \\ \hhline{|-|~|~~|~|}
-		\cellcolor{faugray!25}28                    &                                                                                                                                  & \multicolumn{2}{|c|}{}                                                          &                                                    \\ \hhline{|-|-|--|-|}
-		\cellcolor{faugray!25}29                    & Exam Q\&A                                                                                                                        & \multicolumn{2}{|l|}{\cellcolor{gray!50}}                                       & \cellcolor{gray!50}                                \\ \hline
+		\rowcolor{faugray!62}
+		\multicolumn{1}{|p{5em}}{\textbf{Calendar Week}} &
+		\multicolumn{2}{@{}|c|@{}}{\hspace{-\tabcolsep}\begin{tabular}[t]{p{5.5em}|p{19.5em}}
+			\multicolumn{2}{c}{\textbf{Lecture}} \\
+			\noalign{\hbox to 0pt{\vrule height \arrayrulewidth width \dimexpr25em+6\tabcolsep+\arrayrulewidth\relax\hss}}
+			\textbf{In person} & \textbf{Recording}
+		\end{tabular}\hspace{-\tabcolsep}} &
+		\textbf{Exercise} & \textbf{Submission} \\ \hhline{*{5}{:=}:}
+		\cellcolor{faugray!25}15 & Prologue & \href{https://www.fau.tv/clip/id/61831}{\raisebox{0.1ex}{\scalebox{0.55}{\faPlay}}\ Introduction} & \cellcolor{gray!50} & \cellcolor{gray!50} \\ \hhline{|-|-|-|-|-|}
+		\cellcolor{faugray!25}16 & & \href{https://www.fau.tv/clip/id/61849}{\raisebox{0.1ex}{\scalebox{0.55}{\faPlay}}\ Data 1} & \multicolumn{1}{c|}{Introduction to Python \& pandas {\color{gray}(optional)}} & \cellcolor{gray!50} \\ \hhline{|-|-|-|-|-|}
+		\cellcolor{faugray!25}17 & & \href{https://www.fau.tv/clip/id/61850}{\raisebox{0.1ex}{\scalebox{0.55}{\faPlay}}\ Data 2 + Preprocessing 1} & \multicolumn{1}{c|}{\multirow{3}{*}{Data Analysis \& Data Preprocessing}} & \cellcolor{gray!50} \\ \hhline{|-|-|-|~|-|}
+		\cellcolor{faugray!25}18 & & \href{https://www.fau.tv/clip/id/61851}{\raisebox{0.1ex}{\scalebox{0.55}{\faPlay}}\ Preprocessing 2} & & \cellcolor{gray!50} \\ \hhline{|-|-|-|~|-|}
+		\cellcolor{faugray!25}19 & & \href{https://www.fau.tv/clip/id/61852}{\raisebox{0.1ex}{\scalebox{0.55}{\faPlay}}\ Preprocessing 3 + Data Warehousing 1} & & \cellcolor{gray!50} \\ \hhline{|-|-|-|-|-|}
+		\cellcolor{faugray!25}20 & & \href{https://www.fau.tv/clip/id/61853}{\raisebox{0.1ex}{\scalebox{0.55}{\faPlay}}\ Data Warehousing 2 + Frequent Pattern 1} & \cellcolor{gray!50} & \cellcolor{gray!50} \\ \hhline{|-|-|-|-|-|}
+		\cellcolor{faugray!25}21 & & \href{https://www.fau.tv/clip/id/61854}{\raisebox{0.1ex}{\scalebox{0.55}{\faPlay}}\ Frequent Pattern 2} & \multicolumn{1}{c|}{\multirow{2}{*}{Frequent Pattern}} & \cellcolor{gray!50} \\ \hhline{|-|-|-|~|-|}
+		\cellcolor{faugray!25}22 & & \href{https://www.fau.tv/clip/id/61855}{\raisebox{0.1ex}{\scalebox{0.55}{\faPlay}}\ Classification 1} & & \multirow{2}{*}{\cellcolor{white}Frequent Pattern} \\ \hhline{|-|-|-|-|~|}
+		\cellcolor{faugray!25}23 & & \href{https://www.fau.tv/clip/id/61856}{\raisebox{0.1ex}{\scalebox{0.55}{\faPlay}}\ Classification 2} & \multicolumn{1}{c|}{\multirow{3}{*}{Classification}} & \\ \hhline{|-|-|-|~|-|}
+		\cellcolor{faugray!25}24 & & \href{https://www.fau.tv/clip/id/61857}{\raisebox{0.1ex}{\scalebox{0.55}{\faPlay}}\ Cluster Analysis 1} & & \multirow{2}{*}{\cellcolor{white}Classification} \\ \hhline{|-|-|-|~|~|}
+		\cellcolor{faugray!25}25 & & \href{https://www.fau.tv/clip/id/61858}{\raisebox{0.1ex}{\scalebox{0.55}{\faPlay}}\ Cluster Analysis 2} & & \\ \hhline{|-|-|-|-|-|}
+		\cellcolor{faugray!25}26 & & \href{https://www.fau.tv/clip/id/61859}{\raisebox{0.1ex}{\scalebox{0.55}{\faPlay}}\ Outlier Analysis} & \multicolumn{1}{c|}{\multirow{2}{*}{Clustering}} & \multirow{2}{*}{\cellcolor{white}Clustering} \\ \hhline{|-|-|-|~|~|}
+		\cellcolor{faugray!25}27 & & \textcolor{gray}{\textit{Catch-up Week}} & & \\ \hhline{|-|-|-|-|-|}
+		\cellcolor{faugray!25}28 & Exam Q\&A & & \cellcolor{gray!50} & \cellcolor{gray!50} \\ \hline
 	\end{tabular}
-
+	\end{adjustbox}
 \end{frame}
 
 \begin{frame}{Where? - StudOn}
